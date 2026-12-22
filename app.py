@@ -15,7 +15,6 @@ def init_db():
 
 init_db()
 
-# 1. Веб-интерфейс (главная страница с визуальной проверкой связи с API)
 @app.get("/", response_class=HTMLResponse, tags=["Интерфейс"])
 def read_root():
     return """
@@ -66,7 +65,6 @@ def read_root():
     </html>
     """
 
-# 2. API-маршрут проверки здоровья (Healthcheck)
 @app.get("/health", tags=["API"])
 def health_check():
     db_ok = os.path.exists(DB_FILE)
